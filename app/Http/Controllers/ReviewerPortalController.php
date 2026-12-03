@@ -1,0 +1,144 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AuditLog;
+use App\Models\DetectionRule;
+use App\Models\WelfareAlert;
+use Illuminate\Http\Request;
+
+class ReviewerPortalController extends Controller
+{
+    // PAGE 1: Risk & Alert Monitor
+    public function index(Request $request)
+    {
+        $riskFilter = $request->query('risk');
+
+        $alerts = WelfareAlert::with('rule')
+            ->when($riskFilter, fn($q) => $q->where('risk_level', $riskFilter))
+            ->latest('incident_occurred_at')
+            ->get();
+
+        $rules = DetectionRule::where('is_active', true)->get();
+
+        $stats = [
+            'high' => WelfareAlert::where('risk_level', 'high')->count(),
+            'moderate' => WelfareAlert::where('risk_level', 'moderate')->count(),
+            'low' => WelfareAlert::where('risk_level', 'low')->count(),
+            'unreviewed' => WelfareAlert::where('review_status', 'unreviewed')->count(),
+            'false_positives' => WelfareAlert::where('is_false_positive', true)->count(),
+        ];
+
+        return view('reviewer.dashboard', compact('alerts', 'rules', 'stats', 'riskFilter'));
+    }
+
+    public function storeAlert(Request $request)
+    {
+        $validated = $request->validate([
+            'child_id' => 'required|string|max:20',
+            'staff_id' => 'required|string|max:20',
+            'detection_rule_id' => 'required|exists:detection_rules,id',
+            'risk_level' => 'required|in:low,moderate,high',
+            'supporting_data' => 'required|string',
+            'recording_ref' => 'required|string',
+        ]);
+
+        $validated['alert_code'] = 'ALT-' . strtoupper(uniqid());
+        $validated['incident_occurred_at'] = now();
+
+        $alert = WelfareAlert::create($validated);
+
+        AuditLog::create([
+            'actor_id' => 'REV-01',
+            'actor_role' => 'Third-Party Reviewer',
+            'action' => 'CREATED_ALERT',
+            'target_record' => $alert->alert_code,
+            'details' => "Logged {$alert->risk_level} risk alert for {$alert->child_id}.",
+        ]);
+
+        return back()->with('success', 'Timestamped alert published to shared database.');
+    }
+
+    public function closeAlert(WelfareAlert $alert)
+    {
+        $alert->update(['review_status' => 'closed']);
+
+        AuditLog::create([
+            'actor_id' => 'REV-01',
+            'actor_role' => 'Third-Party Reviewer',
+            'action' => 'CLOSED_RECORD',
+            'target_record' => $alert->alert_code,
+            'details' => "Closed alert record for {$alert->child_id}. Original recording retained.",
+        ]);
+
+        return back()->with('success', 'Alert record closed and logged.');
+    }
+
+    // PAGE 2: Rule Configurations
+    public function rules()
+    {
+        $rules = DetectionRule::orderBy('id')->get();
+        return view('reviewer.rules', compact('rules'));
+    }
+
+    public function storeRule(Request $request)
+    {
+        $validated = $request->validate([
+            'rule_code' => 'required|string|max:30|unique:detection_rules,rule_code',
+            'rule_name' => 'required|string|max:100',
+            'threshold_value' => 'required|integer|min:1',
+            'threshold_unit' => 'required|string|max:40',
+            'default_risk_level' => 'required|in:low,moderate,high',
+        ]);
+
+        $validated['rule_code'] = strtoupper($validated['rule_code']);
+        $rule = DetectionRule::create($validated);
+
+        AuditLog::create([
+            'actor_id' => 'REV-01',
+            'actor_role' => 'Third-Party Reviewer',
+            'action' => 'CREATED_RULE',
+            'target_record' => $rule->rule_code,
+            'details' => "Created rule '{$rule->rule_name}' ({$rule->threshold_value} {$rule->threshold_unit}).",
+        ]);
+
+        return back()->with('success', 'New rule added and recorded in audit log.');
+    }
+
+    public function updateRule(Request $request, DetectionRule $rule)
+    {
+        $validated = $request->validate([
+            'threshold_value' => 'required|integer|min:1',
+            'default_risk_level' => 'required|in:low,moderate,high',
+        ]);
+
+        $rule->update([
+            'threshold_value' => $validated['threshold_value'],
+            'default_risk_level' => $validated['default_risk_level'],
+            'is_active' => $request->has('is_active'),
+        ]);
+
+        AuditLog::create([
+            'actor_id' => 'REV-01',
+            'actor_role' => 'Third-Party Reviewer',
+            'action' => 'UPDATED_RULE',
+            'target_record' => $rule->rule_code,
+            'details' => "Updated threshold to {$rule->threshold_value} {$rule->threshold_unit} ({$rule->default_risk_level} risk).",
+        ]);
+
+        return back()->with('success', 'Rule threshold updated and logged.');
+    }
+
+    // PAGE 3: Immutable Audit Log
+    public function auditLogs(Request $request)
+    {
+        $actionFilter = $request->query('action');
+
+        $auditLogs = AuditLog::when($actionFilter, fn($q) => $q->where('action', $actionFilter))
+            ->latest('logged_at')
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('reviewer.audit', compact('auditLogs', 'actionFilter'));
+    }
+}
