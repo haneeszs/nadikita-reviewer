@@ -3,15 +3,15 @@
 @extends('layouts.app')
 
 @section('title', 'Permanent Audit Log')
-@section('header_title', 'System Accountability & Permanent Audit Log')
-@section('header_subtitle', 'trace of who created, edited, or closed each record, and when')
+@section('header_title', 'Audit Log')
+@section('header_subtitle', 'A record of who created, edited or closed each alert, and when')
 
 @section('content')
     <div class="bg-nk-white p-6 rounded-2xl border border-nk-sage/40 shadow-sm">
         <!-- Filter Pills -->
         <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
             <div>
-                <h3 class="text-lg font-bold">Audit Trail Records</h3>
+                <h3 class="text-lg font-bold">All Activities</h3>
                 <p class="text-xs text-nk-olive/70">Entries cannot be edited or deleted by management.</p>
             </div>
 

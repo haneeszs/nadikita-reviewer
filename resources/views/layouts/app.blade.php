@@ -74,7 +74,7 @@
                     <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('reviewer.audit') ? 'text-nk-olive' : 'text-nk-olive/60' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
-                    <span>Permanent Audit Log</span>
+                    <span>Audit Log</span>
                 </a>
             </nav>
         </div>
@@ -87,7 +87,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-nk-sage inline-block"></span>
                     Privacy Guard Active
                 </p>
-                <p class="text-nk-olive/70 mt-0.5">Child names stripped. Restricted to anonymized IDs.</p>
+                <p class="text-nk-olive/70 mt-0.5">Child names hidden. Pseudonymised IDs only.</p>
             </div>
 
             <!-- Reviewer Profile Row -->
@@ -97,7 +97,7 @@
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-bold text-nk-olive truncate">Reviewer REV-01</p>
-                    <p class="text-[11px] text-nk-olive/65 truncate">Independent Reviewer</p>
+                    <p class="text-[11px] text-nk-olive/65 truncate">third-party Reviewer</p>
                 </div>
             </div>
 
