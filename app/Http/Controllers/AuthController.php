@@ -31,7 +31,7 @@ class AuthController extends Controller
                 'actor_role' => 'Third-Party Reviewer',
                 'action' => 'USER_LOGIN',
                 'target_record' => Auth::user()->email,
-                'details' => 'Reviewer signed in to NadiKita Portal.',
+                'details' => 'Reviewer signed in to NadiKita Website.',
             ]);
 
             return redirect()->intended(route('reviewer.dashboard'));

@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\DetectionRule;
 use App\Models\WelfareAlert;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class ReviewerPortalController extends Controller
 {
@@ -81,29 +82,34 @@ class ReviewerPortalController extends Controller
         return view('reviewer.rules', compact('rules'));
     }
 
-    public function storeRule(Request $request)
-    {
-        $validated = $request->validate([
-            'rule_code' => 'required|string|max:30|unique:detection_rules,rule_code',
-            'rule_name' => 'required|string|max:100',
-            'threshold_value' => 'required|integer|min:1',
-            'threshold_unit' => 'required|string|max:40',
-            'default_risk_level' => 'required|in:low,moderate,high',
-        ]);
+   public function storeRule(Request $request)
+{
+    $validated = $request->validate([
+        'rule_name' => 'required|string|max:100',
+        'threshold_value' => 'required|integer|min:1',
+        'threshold_unit' => 'required|string|max:40',
+        'default_risk_level' => 'required|in:low,moderate,high',
+    ]);
 
-        $validated['rule_code'] = strtoupper($validated['rule_code']);
-        $rule = DetectionRule::create($validated);
+    $slug = Str::upper(Str::slug(Str::words($validated['rule_name'], 2, ''), '_'));
+    $baseCode = "RULE_{$slug}_{$validated['threshold_value']}";
+    $ruleCode = DetectionRule::where('rule_code', $baseCode)->exists()
+        ? $baseCode . '_' . rand(10, 99)
+        : $baseCode;
 
-        AuditLog::create([
-            'actor_id' => 'REV-01',
-            'actor_role' => 'Third-Party Reviewer',
-            'action' => 'CREATED_RULE',
-            'target_record' => $rule->rule_code,
-            'details' => "Created rule '{$rule->rule_name}' ({$rule->threshold_value} {$rule->threshold_unit}).",
-        ]);
+    $validated['rule_code'] = $ruleCode;
+    $rule = DetectionRule::create($validated);
 
-        return back()->with('success', 'New rule added and recorded in audit log.');
-    }
+    AuditLog::create([
+        'actor_id' => 'REV-01',
+        'actor_role' => 'Third-Party Reviewer',
+        'action' => 'CREATED_RULE',
+        'target_record' => $rule->rule_code,
+        'details' => "Created rule '{$rule->rule_name}' ({$rule->threshold_value} {$rule->threshold_unit}).",
+    ]);
+
+    return back()->with('success', 'New rule added and recorded in audit log.');
+}
 
     public function updateRule(Request $request, DetectionRule $rule)
     {

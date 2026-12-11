@@ -116,10 +116,10 @@
                                 </td>
 
                                 <td class="py-5 px-3 align-top whitespace-nowrap text-center">
-                                    <span class="inline-block px-2.5 py-1 rounded-md border border-nk-sage/50 bg-nk-cream font-mono text-[13px] font-semibold text-nk-olive whitespace-nowrap">
+                                    <span class="inline-block px-2.5 py-1 rounded-md border border-[#EAE2D7] bg-nk-cream/70 text-[13px] font-semibold text-nk-olive whitespace-nowrap">
                                         {{ $alert->child_id }}
                                     </span>
-                                    <div class="font-mono text-[13px] text-nk-olive/60 mt-2 whitespace-nowrap">
+                                    <div class="text-[13px] text-nk-olive/60 mt-2 whitespace-nowrap">
                                         {{ $alert->staff_id }}
                                     </div>
                                 </td>
@@ -128,19 +128,19 @@
                                     <p class="font-semibold text-[15px] text-nk-olive">{{ $alert->rule->rule_name }}</p>
                                     <p class="text-[13.5px] text-nk-olive/75 leading-relaxed mt-1">{{ $alert->supporting_data }}</p>
 
-                                    @if($alert->recording_ref && strtolower(trim($alert->recording_ref)) !== 'none')
-                                        <div class="mt-2.5">
-                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-nk-cream text-nk-olive/80 border border-[#E2D8CC] font-mono text-xs whitespace-nowrap">
-                                                <span>🔒</span>
-                                                <span>{{ $alert->recording_ref }}</span>
-                                                <span class="text-nk-olive/50">(unchangeable)</span>
-                                            </span>
-                                        </div>
-                                    @else
-                                        <p class="mt-2 text-xs italic text-nk-olive/45">
-                                            No media vault file attached
-                                        </p>
-                                    @endif
+                                  @if($alert->recording_ref && strtolower(trim($alert->recording_ref)) !== 'none')
+                                    <div class="mt-2">
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-nk-cream/40 text-nk-olive/60 border border-[#EFE8DF] text-[11px] font-normal whitespace-nowrap">
+                                            <span class="opacity-75 text-[10px]">🔒</span>
+                                            <span>{{ $alert->recording_ref }}</span>
+                                            <span class="text-nk-olive/40">(unchangeable)</span>
+                                        </span>
+                                    </div>
+                                @else
+                                    <p class="mt-2 text-[11px] italic text-nk-olive/40">
+                                        No media vault file attached
+                                    </p>
+                                @endif
                                 </td>
 
                                 <td class="py-5 px-3 align-top whitespace-nowrap">
