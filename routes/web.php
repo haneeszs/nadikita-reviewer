@@ -17,8 +17,11 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Protected Reviewer Portal Routes
 Route::middleware('auth')->group(function () {
+    // Page 0: Simple Overview Dashboard (Default Landing Page After Login)
+    Route::get('/', [ReviewerPortalController::class, 'overview'])->name('reviewer.overview');
+
     // Page 1: Risk & Alert Monitor
-    Route::get('/', [ReviewerPortalController::class, 'index'])->name('reviewer.dashboard');
+    Route::get('/alerts', [ReviewerPortalController::class, 'index'])->name('reviewer.dashboard');
     Route::post('/alerts', [ReviewerPortalController::class, 'storeAlert'])->name('reviewer.alerts.store');
     Route::patch('/alerts/{alert}/close', [ReviewerPortalController::class, 'closeAlert'])->name('reviewer.alerts.close');
 

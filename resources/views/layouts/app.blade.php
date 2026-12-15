@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NadiKita | @yield('title', 'Third-Party Reviewer Portal')</title>
+    <title>NadiKita | @yield('title', 'Third-Party Reviewer Website')</title>
 
     <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +32,9 @@
             }
         }
     </script>
+
+    <!-- NadiKita Global Motion CSS (Loaded after Tailwind) -->
+    <link rel="stylesheet" href="{{ asset('css/nadikita-motion.css') }}">
 </head>
 <body class="bg-[#F6F2EC] text-nk-olive font-sans antialiased">
 
@@ -55,9 +58,18 @@
 
             <!-- Navigation Links -->
             <nav class="flex-1 px-3 py-4 space-y-1.5 text-base font-medium whitespace-nowrap">
+                <a href="{{ route('reviewer.overview') }}"
+                   class="flex items-center gap-3 px-3.5 py-3 rounded-xl transition {{ request()->routeIs('reviewer.overview') ? 'bg-[#E2ECE1] text-nk-olive font-semibold' : 'text-nk-olive/70 hover:bg-nk-olive/5 hover:text-nk-olive' }}">
+                    <!-- Home / Overview Icon -->
+                    <svg class="w-5 h-5 shrink-0 {{ request()->routeIs('reviewer.overview') ? 'text-nk-olive' : 'text-nk-olive/60' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+
                 <a href="{{ route('reviewer.dashboard') }}"
                    class="flex items-center gap-3 px-3.5 py-3 rounded-xl transition {{ request()->routeIs('reviewer.dashboard') ? 'bg-[#E2ECE1] text-nk-olive font-semibold' : 'text-nk-olive/70 hover:bg-nk-olive/5 hover:text-nk-olive' }}">
-                    <!-- Grid / Dashboard Icon -->
+                    <!-- Grid / Alert Monitor Icon -->
                     <svg class="w-5 h-5 shrink-0 {{ request()->routeIs('reviewer.dashboard') ? 'text-nk-olive' : 'text-nk-olive/60' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <rect x="3" y="3" width="7" height="7" rx="1.5"/>
                         <rect x="14" y="3" width="7" height="7" rx="1.5"/>
@@ -89,7 +101,7 @@
 
         <!-- Bottom Profile & Privacy Footer -->
         <div class="p-4 border-t border-[#E6DDD3] space-y-3 whitespace-nowrap">
-            <!--  Privacy  -->
+            <!-- Privacy -->
             <div class="px-3 py-2.5 rounded-xl bg-[#EFE9E0] border border-[#E2D8CC] text-xs leading-relaxed whitespace-normal">
                 <p class="font-semibold text-nk-olive flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-nk-sage inline-block shrink-0"></span>
@@ -101,40 +113,29 @@
             <!-- Reviewer Profile Row -->
             <div class="flex items-center gap-3 px-1">
                 <div class="w-9 h-9 rounded-full bg-nk-olive text-nk-cream text-xs font-bold flex items-center justify-center shrink-0">
-                    R1
+                    {{ strtoupper(substr(Auth::user()->name ?? 'R1', 0, 2)) }}
                 </div>
                 <div class="min-w-0">
-                    <p class="text-sm font-bold text-nk-olive truncate">Reviewer REV-01</p>
+                    <p class="text-sm font-bold text-nk-olive truncate">{{ Auth::user()->name ?? 'Reviewer REV-01' }}</p>
                     <p class="text-xs text-nk-olive/65 truncate">Third-Party Reviewer</p>
                 </div>
             </div>
 
-<!-- Reviewer Profile Row -->
-<div class="flex items-center gap-3 px-1">
-    <div class="w-9 h-9 rounded-full bg-nk-olive text-nk-cream text-xs font-bold flex items-center justify-center shrink-0">
-        {{ strtoupper(substr(Auth::user()->name ?? 'R1', 0, 2)) }}
-    </div>
-    <div class="min-w-0">
-        <p class="text-sm font-bold text-nk-olive truncate">{{ Auth::user()->name ?? 'Reviewer REV-01' }}</p>
-        <p class="text-xs text-nk-olive/65 truncate">Third-Party Reviewer</p>
-    </div>
-</div>
-
-<!-- Working Sign Out Form -->
-<form action="{{ route('logout') }}" method="POST">
-    @csrf
-    <button type="submit"
-            class="w-full py-2 px-3 rounded-lg bg-nk-white border border-[#DCD2C6] text-xs font-medium text-nk-olive/80 hover:bg-nk-soft-peach/50 hover:text-nk-olive transition">
-        Sign out
-    </button>
-</form>
+            <!-- Working Sign Out Form -->
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit"
+                        class="nk-hover-lift w-full py-2 px-3 rounded-lg bg-nk-white border border-[#DCD2C6] text-xs font-medium text-nk-olive/80 hover:bg-nk-soft-peach/50 hover:text-nk-olive">
+                    Sign out
+                </button>
+            </form>
         </div>
     </aside>
 
     <!-- Main Content -->
     <main class="flex-1 min-w-0 p-8 space-y-8">
         <!-- Header -->
-        <header class="flex flex-wrap justify-between items-center gap-4 border-b border-[#E6DDD3] pb-5">
+        <header class="nk-fade-up flex flex-wrap justify-between items-center gap-4 border-b border-[#E6DDD3] pb-5">
             <div class="flex items-start gap-3.5">
                 <!-- Reopen Sidebar Button (visible when sidebar is collapsed) -->
                 <button id="sidebarOpenBtn" type="button" onclick="toggleSidebar()" title="Open sidebar"
@@ -156,13 +157,13 @@
         </header>
 
         @if(session('success'))
-            <div class="p-4 rounded-xl bg-nk-sage/20 border border-nk-sage text-nk-olive text-sm font-medium">
+            <div class="nk-fade-up p-4 rounded-xl bg-nk-sage/20 border border-nk-sage text-nk-olive text-sm font-medium">
                 {{ session('success') }}
             </div>
         @endif
 
         @if($errors->any())
-            <div class="p-4 rounded-xl bg-nk-coral/15 border border-nk-coral text-nk-olive text-sm">
+            <div class="nk-fade-up p-4 rounded-xl bg-nk-coral/15 border border-nk-coral text-nk-olive text-sm">
                 <ul class="list-disc list-inside">
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -171,7 +172,9 @@
             </div>
         @endif
 
-        @yield('content')
+        <div class="nk-fade-up nk-delay-1 space-y-8">
+            @yield('content')
+        </div>
     </main>
 </div>
 

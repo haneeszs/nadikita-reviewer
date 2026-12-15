@@ -34,7 +34,7 @@ class AuthController extends Controller
                 'details' => 'Reviewer signed in to NadiKita Website.',
             ]);
 
-            return redirect()->intended(route('reviewer.dashboard'));
+            return redirect()->intended(route('reviewer.overview'));
         }
 
         // Wrong password or unrecognized email
@@ -75,7 +75,7 @@ class AuthController extends Controller
             'details' => "New third-party reviewer account created for {$user->name}.",
         ]);
 
-        return redirect()->route('reviewer.dashboard')
+        return redirect()->route('reviewer.overview')
             ->with('success', 'Welcome to NadiKita! Your reviewer account has been created.');
     }
 

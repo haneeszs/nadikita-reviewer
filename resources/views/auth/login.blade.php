@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="{{ asset('css/nadikita-motion.css') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NadiKita | Sign In</title>
@@ -111,13 +112,13 @@
             </form>
 
             <!-- Privacy Notice -->
-            <div class="mt-7 px-4 py-3 rounded-xl bg-[#EFE9E0] border border-[#E2D8CC] text-xs leading-relaxed">
+          <!--  <div class="mt-7 px-4 py-3 rounded-xl bg-[#EFE9E0] border border-[#E2D8CC] text-xs leading-relaxed">
                 <p class="font-semibold text-nk-olive flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-nk-sage inline-block"></span>
                     Privacy Guard &amp; Audit Enabled
                 </p>
                 <p class="text-nk-olive/70 mt-1">All sign-in attempts and record reviews are logged and cannot be change.</p>
-            </div>
+            </div> -->
 
             <p class="text-center text-sm text-nk-olive/70 mt-7">
                 Don't have a reviewer account?

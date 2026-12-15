@@ -1,0 +1,39 @@
+/* NadiKita Global Motion & Accessibility Rules */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes nkFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Gentle page & section entrance */
+    .nk-fade-up {
+        opacity: 0;
+        animation: nkFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .nk-delay-1 { animation-delay: 70ms; }
+    .nk-delay-2 { animation-delay: 140ms; }
+    .nk-delay-3 { animation-delay: 210ms; }
+
+    /* Subtle hover lift for cards, module links, and buttons */
+    .nk-hover-lift,
+    main section .rounded-2xl,
+    main button[type="submit"] {
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.22s ease,
+                    border-color 0.22s ease;
+    }
+
+    .nk-hover-lift:hover,
+    main section .rounded-2xl:hover,
+    main button[type="submit"]:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px -10px rgba(58, 70, 52, 0.14);
+    }
+}

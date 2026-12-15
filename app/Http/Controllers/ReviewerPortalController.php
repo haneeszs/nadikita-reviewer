@@ -10,6 +10,21 @@ use Illuminate\Support\Str;
 
 class ReviewerPortalController extends Controller
 {
+    public function overview()
+{
+    $stats = [
+        'high' => WelfareAlert::where('risk_level', 'high')->count(),
+        'moderate' => WelfareAlert::where('risk_level', 'moderate')->count(),
+        'low' => WelfareAlert::where('risk_level', 'low')->count(),
+        'unreviewed' => WelfareAlert::where('review_status', 'unreviewed')->count(),
+        'active_rules' => DetectionRule::where('is_active', true)->count(),
+        'audit_count' => AuditLog::count(),
+    ];
+
+    $recentLogs = AuditLog::latest('logged_at')->take(4)->get();
+
+    return view('reviewer.overview', compact('stats', 'recentLogs'));
+}
     // PAGE 1: Risk & Alert Monitor
     public function index(Request $request)
     {

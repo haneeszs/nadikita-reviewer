@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Rule Configurations')
-@section('header_title', 'Rule Detection Configurations')
+@section('header_title', 'Rule Detection')
 @section('header_subtitle', 'Manage thresholds, risk levels, and active rule triggers')
 
 @section('content')
@@ -9,7 +9,7 @@
         <!-- Add New Rule Form (30% width) -->
         <div class="lg:col-span-3 bg-nk-white p-6 rounded-2xl border border-nk-peach/40 shadow-sm self-start">
             <h3 class="text-xl font-serif font-bold mb-1">Add New Detection Rule</h3>
-            <p class="text-xs text-nk-olive/70 mb-4">Define a new configurable rule threshold for monitoring.</p>
+            <!--<p class="text-xs text-nk-olive/70 mb-4">Define a new configurable rule threshold for monitoring.</p> -->
 
             <form action="{{ route('reviewer.rules.store') }}" method="POST" class="space-y-3.5 text-sm">
                 @csrf
@@ -53,7 +53,7 @@
         <!-- Configurable Rules List (70% width) -->
         <div class="lg:col-span-7 bg-nk-white p-6 rounded-2xl border border-nk-sage/40 shadow-sm space-y-4">
             <div>
-                <h3 class="text-xl font-serif font-bold">Active &amp; Configurable Thresholds</h3>
+                <h3 class="text-xl font-serif font-bold">Thresholds</h3>
                 <p class="text-xs text-nk-olive/70 mt-0.5">Every modification is automatically recorded in the Permanent Audit Log.</p>
             </div>
 
