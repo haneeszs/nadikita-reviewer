@@ -40,7 +40,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Module 1: Risk & Alert Monitor -->
+            <!-- Module 1: Alert Monitor -->
             <a href="{{ route('reviewer.dashboard') }}"
                class="group bg-nk-white p-6 rounded-2xl border border-nk-peach/40 hover:border-nk-coral/60 shadow-sm hover:shadow transition flex flex-col justify-between">
                 <div>
@@ -53,14 +53,14 @@
                         </svg>
                     </div>
                     <h4 class="text-lg font-serif font-bold text-nk-olive group-hover:text-nk-coral transition">
-                        Risk &amp; Alert Monitor
+                        Alert Monitor
                     </h4>
                     <p class="text-sm text-nk-olive/70 leading-relaxed mt-2">
                         Check welfare alerts, create new risk reports, and see results.
                     </p> 
                 </div>
                 <div class="mt-6 pt-4 border-t border-[#EFE8DF] flex items-center justify-between text-xs font-semibold text-nk-olive">
-                    <span>Open Monitor</span>
+                    <span>Open</span>
                     <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </div>
             </a>
@@ -75,10 +75,10 @@
                         </svg>
                     </div>
                     <h4 class="text-lg font-serif font-bold text-nk-olive group-hover:text-nk-sage transition">
-                        Rule Configurations
+                        Detection Rules
                     </h4>
                     <p class="text-sm text-nk-olive/70 leading-relaxed mt-2">
-                        Change crying time limits, set repeat alert rules, update risk levels, and turn rules on or off.
+                        Change crying time limits, set alert rules, update risk levels, and turn rules on or off.
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-[#EFE8DF] flex items-center justify-between text-xs font-semibold text-nk-olive">
@@ -87,7 +87,7 @@
                 </div>
             </a>
 
-            <!-- Module 3: Audit Log -->
+            <!-- Module 3: Activity History-->
             <a href="{{ route('reviewer.audit') }}"
                class="group bg-nk-white p-6 rounded-2xl border border-[#E6DDD3] hover:border-nk-olive/50 shadow-sm hover:shadow transition flex flex-col justify-between">
                 <div>
@@ -97,10 +97,10 @@
                         </svg>
                     </div>
                     <h4 class="text-lg font-serif font-bold text-nk-olive">
-                        Audit Log
+                        Activity History
                     </h4>
                     <p class="text-sm text-nk-olive/70 leading-relaxed mt-2">
-                        See a permanent record of who logged in, created alerts, changed rules, or closed cases, and when it happened.
+                        See a permanent record of who logged in, created alerts, changed rules, closed cases, and when it happened.
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-[#EFE8DF] flex items-center justify-between text-xs font-semibold text-nk-olive">
@@ -123,14 +123,14 @@
             <div class="space-y-3 text-xs">
                 <div class="p-3.5 rounded-xl bg-nk-cream/70 border border-[#EAE2D7]">
                     <p class="font-bold text-nk-olive">1. Rule Checks</p>
-                    <p class="text-nk-olive/70 mt-1 leading-relaxed">Flags long crying times and repeated incidents for each Child ID.</p>
+                    <p class="text-nk-olive/70 mt-1 leading-relaxed">Flags long crying times or repeated incidents for each Child ID.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-nk-cream/70 border border-[#EAE2D7]">
-                    <p class="font-bold text-nk-olive">2. Audio Voice Analysis (CNN Model)</p>
+                    <p class="font-bold text-nk-olive">2. Audio Voice Analysis</p>
                     <p class="text-nk-olive/70 mt-1 leading-relaxed">Checks sound features to tell normal crying apart from distress crying.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-nk-cream/70 border border-[#EAE2D7]">
-                    <p class="font-bold text-nk-olive">3. Management Data Checks (Isolation Forest)</p>
+                    <p class="font-bold text-nk-olive">3. Management Data Checks</p>
                     <p class="text-nk-olive/70 mt-1 leading-relaxed">Spots unusual patterns in staffing, room crowding, attendance, and center records from the Management Website.</p>
                 </div>
             </div>

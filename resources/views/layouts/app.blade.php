@@ -76,7 +76,7 @@
                         <rect x="3" y="14" width="7" height="7" rx="1.5"/>
                         <rect x="14" y="14" width="7" height="7" rx="1.5"/>
                     </svg>
-                    <span>Risk &amp; Alert Monitor</span>
+                    <span>Alert Monitor</span>
                 </a>
 
                 <a href="{{ route('reviewer.rules') }}"
@@ -85,16 +85,16 @@
                     <svg class="w-5 h-5 shrink-0 {{ request()->routeIs('reviewer.rules') ? 'text-nk-olive' : 'text-nk-olive/60' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/>
                     </svg>
-                    <span>Rule Configurations</span>
+                    <span>Detection Rules</span>
                 </a>
 
                 <a href="{{ route('reviewer.audit') }}"
                    class="flex items-center gap-3 px-3.5 py-3 rounded-xl transition {{ request()->routeIs('reviewer.audit') ? 'bg-[#E2ECE1] text-nk-olive font-semibold' : 'text-nk-olive/70 hover:bg-nk-olive/5 hover:text-nk-olive' }}">
-                    <!-- Document / Audit Log Icon -->
+                    <!-- Document / Activity History Icon -->
                     <svg class="w-5 h-5 shrink-0 {{ request()->routeIs('reviewer.audit') ? 'text-nk-olive' : 'text-nk-olive/60' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
-                    <span>Audit Log</span>
+                    <span>Activity History</span>
                 </a>
             </nav>
         </div>

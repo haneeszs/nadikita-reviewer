@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Immutable Audit Log')
-@section('header_title', 'Audit Log')
+@section('title', 'Activity History')
+@section('header_title', 'Activity History')
 @section('header_subtitle', 'A record of who created, edited or closed each alert, and when')
 
 @section('content')

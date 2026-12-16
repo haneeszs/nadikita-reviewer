@@ -56,13 +56,22 @@ class ReviewerPortalController extends Controller
             'detection_rule_id' => 'required|exists:detection_rules,id',
             'risk_level' => 'required|in:low,moderate,high',
             'supporting_data' => 'required|string',
-            'recording_ref' => 'required|string',
+            'recording_file'    => 'required|file|mimetypes:video/mp4,audio/mpeg,video/3gpp,audio/3gpp|max:51200',
         ]);
 
-        $validated['alert_code'] = 'ALT-' . strtoupper(uniqid());
-        $validated['incident_occurred_at'] = now();
+        // Save the uploaded MP4/MP3 file into storage/app/public/recordings
+        $storedPath = $request->file('recording_file')->store('recordings', 'public');
 
-        $alert = WelfareAlert::create($validated);
+        $alert = WelfareAlert::create([
+            'alert_code' => 'ALT-' . strtoupper(uniqid()),
+            'child_id' => $validated['child_id'],
+            'staff_id' => $validated['staff_id'],
+            'detection_rule_id' => $validated['detection_rule_id'],
+            'risk_level' => $validated['risk_level'],
+            'supporting_data' => $validated['supporting_data'],
+            'recording_ref' => $storedPath,
+            'incident_occurred_at' => now(),
+        ]);
 
         AuditLog::create([
             'actor_id' => 'REV-01',

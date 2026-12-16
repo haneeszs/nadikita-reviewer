@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Rule Configurations')
-@section('header_title', 'Rule Detection')
+@section('title', 'Detection Rules')
+@section('header_title', 'Detection Rules')
 @section('header_subtitle', 'Manage thresholds, risk levels, and active rule triggers')
 
 @section('content')
@@ -81,7 +81,7 @@
                             </div>
 
                             <div>
-                                <label class="block text-[10px] uppercase font-bold tracking-wider text-nk-olive/60 mb-1">Risk Label</label>
+                                <label class="block text-[10px] uppercase font-bold tracking-wider text-nk-olive/60 mb-1"> Risk Levels </label>
                                 <select name="default_risk_level"
                                         class="px-3 py-1.5 rounded-lg bg-nk-white border border-[#EAE2D7] font-medium text-nk-olive focus:outline-none focus:border-nk-olive">
                                     <option value="low" {{ $rule->default_risk_level === 'low' ? 'selected' : '' }}>Low Risk</option>
