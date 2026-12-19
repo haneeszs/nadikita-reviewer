@@ -1,0 +1,1055 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sequence Diagrams - laravel/laravel</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<!-- Add Font Awesome CDN if not already included -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<div class="navbar">
+  <div class="navbar-title">
+    <i class="fas fa-code-branch"></i> Laravel2Doc
+  </div>
+  <div class="navbar-links">
+    <a href="https://laravel2doc.netlify.app/"><i class="fas fa-house"></i> Home</a>
+    <a href="../erd/"><i class="fas fa-project-diagram"></i> ERD</a>
+    <a href="../uml/"><i class="fas fa-sitemap"></i> UML</a>
+    <a href="../sequence/"><i class="fas fa-stream"></i> Sequence</a>
+    <a href="../api/"><i class="fas fa-plug"></i> API</a>
+    <a href="https://github.com/Priom7/laravel2doc" target="_blank" class="github-link">
+      <i class="fab fa-github"></i> GitHub
+    </a>
+  </div>
+</div>
+
+  <header>
+    <h1>Sequence Diagrams</h1>
+    <h2>laravel/laravel (Laravel v12.74.0)</h2>
+  </header>
+  
+  <nav>
+    <div class="controls">
+      <input type="text" id="search-diagrams" class="search-box" placeholder="Search diagrams...">
+      <select id="filter-type" class="select-box">
+        <option value="all">All Types</option>
+        <option value="list">List</option>
+        <option value="show">Show</option>
+        <option value="create">Create</option>
+        <option value="update">Update</option>
+        <option value="delete">Delete</option>
+        <option value="generic">Generic</option>
+      </select>
+      <select id="filter-controller" class="select-box">
+        <option value="all">All Controllers</option>
+        <option value="Auth">Auth</option>
+        <option value=""></option>
+        <option value="ReviewerPortal">ReviewerPortal</option>
+      </select>
+    </div>
+    <div class="controls">
+      <select id="diagram-theme" class="select-box">
+        <option value="default">Theme: Default</option>
+        <option value="forest">Theme: Forest</option>
+        <option value="dark">Theme: Dark</option>
+        <option value="neutral">Theme: Neutral</option>
+      </select>
+      <button class="btn btn-blue theme-toggle" id="theme-toggle">🌙</button>
+    </div>
+  </nav>
+  
+  <main>
+    <div class="dashboard">
+      <div class="stat-card">
+        <div class="stat-number">13</div>
+        <div class="stat-label">Total Diagrams</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Controllers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Create Operations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1</div>
+        <div class="stat-label">List Operations</div>
+      </div>
+    </div>
+    
+    <div class="chart-container" style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+      <div style="flex: 1; background-color: var(--light-color); padding: 1rem; border-radius: 8px;">
+        <h3>Diagram Types Distribution</h3>
+        <canvas id="stats-chart" data-stats='{"totalDiagrams":13,"byType":{"generic":12,"list":1},"byController":{"Auth":5,"":0,"ReviewerPortal":8}}'></canvas>
+      </div>
+      <div style="flex: 1; background-color: var(--light-color); padding: 1rem; border-radius: 8px;">
+        <h3>Controller Distribution</h3>
+        <canvas id="controller-chart" data-stats='{"totalDiagrams":13,"byType":{"generic":12,"list":1},"byController":{"Auth":5,"":0,"ReviewerPortal":8}}'></canvas>
+      </div>
+    </div>
+    
+    <div class="tabs">
+      <div class="tab active" data-tab="all-diagrams">All Diagrams</div>
+      <div class="tab" data-tab="by-type">By Type</div>
+      <div class="tab" data-tab="by-controller">By Controller</div>
+    </div>
+    
+    <div id="all-diagrams" class="tab-content active">
+      <div class="diagram-grid">
+        
+      <div class="diagram-card" data-controller="Auth" data-method="showLogin" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">showLogin</div>
+          <div class="diagram-description">Handles showLogin operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-showLogin.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="Auth" data-method="login" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">login</div>
+          <div class="diagram-description">Handles login operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-login.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="Auth" data-method="showRegister" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">showRegister</div>
+          <div class="diagram-description">Handles showRegister operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-showRegister.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="Auth" data-method="register" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">register</div>
+          <div class="diagram-description">Handles register operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span> <span class="model-tag">User</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-register.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="Auth" data-method="logout" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">logout</div>
+          <div class="diagram-description">Handles logout operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-logout.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="overview" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">overview</div>
+          <div class="diagram-description">Handles overview operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span> <span class="model-tag">DetectionRule</span> <span class="model-tag">WelfareAlert</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-overview.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="index" data-type="list">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-list">LIST</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">index</div>
+          <div class="diagram-description">Retrieves a collection of resources from ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">DetectionRule</span> <span class="model-tag">WelfareAlert</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-index.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="storeAlert" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">storeAlert</div>
+          <div class="diagram-description">Handles storeAlert operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span> <span class="model-tag">WelfareAlert</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-storeAlert.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="closeAlert" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">closeAlert</div>
+          <div class="diagram-description">Handles closeAlert operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-closeAlert.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="rules" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">rules</div>
+          <div class="diagram-description">Handles rules operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">DetectionRule</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-rules.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="storeRule" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">storeRule</div>
+          <div class="diagram-description">Handles storeRule operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-storeRule.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="updateRule" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">updateRule</div>
+          <div class="diagram-description">Handles updateRule operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-updateRule.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="auditLogs" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">auditLogs</div>
+          <div class="diagram-description">Handles auditLogs operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-auditLogs.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      </div>
+    </div>
+    
+    <div id="by-type" class="tab-content">
+      
+      <div class="type-section">
+        <h3>List Operations (1)</h3>
+        <div class="diagram-grid">
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="index" data-type="list">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-list">LIST</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">index</div>
+          <div class="diagram-description">Retrieves a collection of resources from ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">DetectionRule</span> <span class="model-tag">WelfareAlert</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-index.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      <div class="type-section">
+        <h3>Generic Operations (12)</h3>
+        <div class="diagram-grid">
+          
+      <div class="diagram-card" data-controller="Auth" data-method="showLogin" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">showLogin</div>
+          <div class="diagram-description">Handles showLogin operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-showLogin.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="Auth" data-method="login" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">login</div>
+          <div class="diagram-description">Handles login operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-login.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="Auth" data-method="showRegister" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">showRegister</div>
+          <div class="diagram-description">Handles showRegister operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-showRegister.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="Auth" data-method="register" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">register</div>
+          <div class="diagram-description">Handles register operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span> <span class="model-tag">User</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-register.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="Auth" data-method="logout" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">logout</div>
+          <div class="diagram-description">Handles logout operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-logout.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="overview" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">overview</div>
+          <div class="diagram-description">Handles overview operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span> <span class="model-tag">DetectionRule</span> <span class="model-tag">WelfareAlert</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-overview.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="storeAlert" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">storeAlert</div>
+          <div class="diagram-description">Handles storeAlert operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span> <span class="model-tag">WelfareAlert</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-storeAlert.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="closeAlert" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">closeAlert</div>
+          <div class="diagram-description">Handles closeAlert operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-closeAlert.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="rules" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">rules</div>
+          <div class="diagram-description">Handles rules operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">DetectionRule</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-rules.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="storeRule" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">storeRule</div>
+          <div class="diagram-description">Handles storeRule operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-storeRule.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="updateRule" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">updateRule</div>
+          <div class="diagram-description">Handles updateRule operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-updateRule.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="auditLogs" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">auditLogs</div>
+          <div class="diagram-description">Handles auditLogs operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-auditLogs.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+        </div>
+      </div>
+      
+    </div>
+    
+    <div id="by-controller" class="tab-content">
+      
+      <div class="controller-section">
+        <h3>Auth Controller (5)</h3>
+        <div class="diagram-grid">
+          
+      <div class="diagram-card" data-controller="Auth" data-method="showLogin" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">showLogin</div>
+          <div class="diagram-description">Handles showLogin operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-showLogin.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="Auth" data-method="login" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">login</div>
+          <div class="diagram-description">Handles login operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-login.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="Auth" data-method="showRegister" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">showRegister</div>
+          <div class="diagram-description">Handles showRegister operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-showRegister.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="Auth" data-method="register" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">register</div>
+          <div class="diagram-description">Handles register operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span> <span class="model-tag">User</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-register.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="Auth" data-method="logout" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>Auth</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">logout</div>
+          <div class="diagram-description">Handles logout operation in AuthController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_AuthController-logout.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+        </div>
+      </div>
+      
+      
+      
+      <div class="controller-section">
+        <h3>ReviewerPortal Controller (8)</h3>
+        <div class="diagram-grid">
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="overview" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">overview</div>
+          <div class="diagram-description">Handles overview operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span> <span class="model-tag">DetectionRule</span> <span class="model-tag">WelfareAlert</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-overview.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="index" data-type="list">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-list">LIST</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">index</div>
+          <div class="diagram-description">Retrieves a collection of resources from ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">DetectionRule</span> <span class="model-tag">WelfareAlert</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-index.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="storeAlert" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">storeAlert</div>
+          <div class="diagram-description">Handles storeAlert operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span> <span class="model-tag">WelfareAlert</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-storeAlert.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="closeAlert" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">closeAlert</div>
+          <div class="diagram-description">Handles closeAlert operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-closeAlert.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="rules" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">rules</div>
+          <div class="diagram-description">Handles rules operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">DetectionRule</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-rules.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="storeRule" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">storeRule</div>
+          <div class="diagram-description">Handles storeRule operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            
+            <span style="font-style: italic; opacity: 0.7;">No models</span>
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-storeRule.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="updateRule" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">updateRule</div>
+          <div class="diagram-description">Handles updateRule operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-updateRule.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+          
+      <div class="diagram-card" data-controller="ReviewerPortal" data-method="auditLogs" data-type="generic">
+        <div class="diagram-header">
+          <div class="diagram-badge badge-generic">GENERIC</div>
+          <h4>ReviewerPortal</h4>
+        </div>
+        <div class="diagram-body">
+          <div class="diagram-title">auditLogs</div>
+          <div class="diagram-description">Handles auditLogs operation in ReviewerPortalController</div>
+        </div>
+        <div class="diagram-footer">
+          <div class="diagram-models">
+            <span class="model-tag">AuditLog</span>
+            
+          </div>
+          <div class="diagram-actions">
+            <a href="view_ReviewerPortalController-auditLogs.html" class="action-btn view-btn" title="View Diagram">
+              <i class="fas fa-eye"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+        </div>
+      </div>
+      
+    </div>
+  </main>
+  
+  <footer>
+    <p>Generated on 12/17/2026 at 4:28:47 PM</p>
+    <p>Sequence Diagram Generator for Laravel</p>
+  </footer>
+  
+  <script src="assets/script.js"></script>
+</body>
+</html>
+  

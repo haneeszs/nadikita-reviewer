@@ -1,0 +1,185 @@
+{
+  "projectName": "laravel/laravel",
+  "projectVersion": "v12.74.0",
+  "generatedAt": "2026-12-17T08:28:47.051Z",
+  "diagrams": [
+    {
+      "id": "AuthController-showLogin",
+      "name": "AuthController::showLogin",
+      "controller": "Auth",
+      "method": "showLogin",
+      "type": "generic",
+      "description": "Handles showLogin operation in AuthController",
+      "fileName": "AuthController_showLogin.md",
+      "models": [],
+      "timestamp": "2026-12-17T08:28:46.983Z"
+    },
+    {
+      "id": "AuthController-login",
+      "name": "AuthController::login",
+      "controller": "Auth",
+      "method": "login",
+      "type": "generic",
+      "description": "Handles login operation in AuthController",
+      "fileName": "AuthController_login.md",
+      "models": [
+        "AuditLog"
+      ],
+      "timestamp": "2026-12-17T08:28:46.986Z"
+    },
+    {
+      "id": "AuthController-showRegister",
+      "name": "AuthController::showRegister",
+      "controller": "Auth",
+      "method": "showRegister",
+      "type": "generic",
+      "description": "Handles showRegister operation in AuthController",
+      "fileName": "AuthController_showRegister.md",
+      "models": [],
+      "timestamp": "2026-12-17T08:28:46.988Z"
+    },
+    {
+      "id": "AuthController-register",
+      "name": "AuthController::register",
+      "controller": "Auth",
+      "method": "register",
+      "type": "generic",
+      "description": "Handles register operation in AuthController",
+      "fileName": "AuthController_register.md",
+      "models": [
+        "AuditLog",
+        "User"
+      ],
+      "timestamp": "2026-12-17T08:28:46.989Z"
+    },
+    {
+      "id": "AuthController-logout",
+      "name": "AuthController::logout",
+      "controller": "Auth",
+      "method": "logout",
+      "type": "generic",
+      "description": "Handles logout operation in AuthController",
+      "fileName": "AuthController_logout.md",
+      "models": [],
+      "timestamp": "2026-12-17T08:28:46.991Z"
+    },
+    {
+      "id": "ReviewerPortalController-overview",
+      "name": "ReviewerPortalController::overview",
+      "controller": "ReviewerPortal",
+      "method": "overview",
+      "type": "generic",
+      "description": "Handles overview operation in ReviewerPortalController",
+      "fileName": "ReviewerPortalController_overview.md",
+      "models": [
+        "AuditLog",
+        "DetectionRule",
+        "WelfareAlert"
+      ],
+      "timestamp": "2026-12-17T08:28:46.992Z"
+    },
+    {
+      "id": "ReviewerPortalController-index",
+      "name": "ReviewerPortalController::index",
+      "controller": "ReviewerPortal",
+      "method": "index",
+      "type": "list",
+      "description": "Retrieves a collection of resources from ReviewerPortalController",
+      "fileName": "ReviewerPortalController_index.md",
+      "models": [
+        "DetectionRule",
+        "WelfareAlert"
+      ],
+      "timestamp": "2026-12-17T08:28:46.994Z"
+    },
+    {
+      "id": "ReviewerPortalController-storeAlert",
+      "name": "ReviewerPortalController::storeAlert",
+      "controller": "ReviewerPortal",
+      "method": "storeAlert",
+      "type": "generic",
+      "description": "Handles storeAlert operation in ReviewerPortalController",
+      "fileName": "ReviewerPortalController_storeAlert.md",
+      "models": [
+        "AuditLog",
+        "WelfareAlert"
+      ],
+      "timestamp": "2026-12-17T08:28:46.995Z"
+    },
+    {
+      "id": "ReviewerPortalController-closeAlert",
+      "name": "ReviewerPortalController::closeAlert",
+      "controller": "ReviewerPortal",
+      "method": "closeAlert",
+      "type": "generic",
+      "description": "Handles closeAlert operation in ReviewerPortalController",
+      "fileName": "ReviewerPortalController_closeAlert.md",
+      "models": [
+        "AuditLog"
+      ],
+      "timestamp": "2026-12-17T08:28:46.997Z"
+    },
+    {
+      "id": "ReviewerPortalController-rules",
+      "name": "ReviewerPortalController::rules",
+      "controller": "ReviewerPortal",
+      "method": "rules",
+      "type": "generic",
+      "description": "Handles rules operation in ReviewerPortalController",
+      "fileName": "ReviewerPortalController_rules.md",
+      "models": [
+        "DetectionRule"
+      ],
+      "timestamp": "2026-12-17T08:28:46.998Z"
+    },
+    {
+      "id": "ReviewerPortalController-storeRule",
+      "name": "ReviewerPortalController::storeRule",
+      "controller": "ReviewerPortal",
+      "method": "storeRule",
+      "type": "generic",
+      "description": "Handles storeRule operation in ReviewerPortalController",
+      "fileName": "ReviewerPortalController_storeRule.md",
+      "models": [],
+      "timestamp": "2026-12-17T08:28:46.999Z"
+    },
+    {
+      "id": "ReviewerPortalController-updateRule",
+      "name": "ReviewerPortalController::updateRule",
+      "controller": "ReviewerPortal",
+      "method": "updateRule",
+      "type": "generic",
+      "description": "Handles updateRule operation in ReviewerPortalController",
+      "fileName": "ReviewerPortalController_updateRule.md",
+      "models": [
+        "AuditLog"
+      ],
+      "timestamp": "2026-12-17T08:28:47.001Z"
+    },
+    {
+      "id": "ReviewerPortalController-auditLogs",
+      "name": "ReviewerPortalController::auditLogs",
+      "controller": "ReviewerPortal",
+      "method": "auditLogs",
+      "type": "generic",
+      "description": "Handles auditLogs operation in ReviewerPortalController",
+      "fileName": "ReviewerPortalController_auditLogs.md",
+      "models": [
+        "AuditLog"
+      ],
+      "timestamp": "2026-12-17T08:28:47.002Z"
+    }
+  ],
+  "statistics": {
+    "totalDiagrams": 13,
+    "byType": {
+      "generic": 12,
+      "list": 1
+    },
+    "byController": {
+      "Auth": 5,
+      "": 0,
+      "ReviewerPortal": 8
+    }
+  }
+}

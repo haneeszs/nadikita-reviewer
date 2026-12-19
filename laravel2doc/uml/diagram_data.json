@@ -1,0 +1,250 @@
+{
+  "models": [
+    {
+      "name": "AuditLog",
+      "properties": [
+        {
+          "name": "actor_id",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "actor_role",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "action",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "target_record",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "details",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "logged_at",
+          "type": "fillable",
+          "dataType": ""
+        }
+      ],
+      "methods": [],
+      "namespace": "App\\Models"
+    },
+    {
+      "name": "DetectionRule",
+      "properties": [
+        {
+          "name": "rule_code",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "rule_name",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "threshold_value",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "threshold_unit",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "default_risk_level",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "is_active",
+          "type": "fillable",
+          "dataType": ""
+        }
+      ],
+      "methods": [],
+      "namespace": "App\\Models"
+    },
+    {
+      "name": "User",
+      "properties": [
+        {
+          "name": "name",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "email",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "password",
+          "type": "fillable",
+          "dataType": ""
+        }
+      ],
+      "methods": [],
+      "namespace": "App\\Models"
+    },
+    {
+      "name": "WelfareAlert",
+      "properties": [
+        {
+          "name": "alert_code",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "child_id",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "staff_id",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "detection_rule_id",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "risk_level",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "supporting_data",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "recording_ref",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "review_status",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "management_follow_up",
+          "type": "fillable",
+          "dataType": ""
+        },
+        {
+          "name": "is_false_positive",
+          "type": "fillable",
+          "dataType": "boolean"
+        },
+        {
+          "name": "incident_occurred_at",
+          "type": "fillable",
+          "dataType": "datetime"
+        }
+      ],
+      "methods": [],
+      "namespace": "App\\Models"
+    }
+  ],
+  "controllers": [
+    {
+      "name": "AuthController",
+      "methods": [
+        {
+          "name": "showLogin",
+          "params": ""
+        },
+        {
+          "name": "login",
+          "params": "Request $request"
+        },
+        {
+          "name": "showRegister",
+          "params": ""
+        },
+        {
+          "name": "register",
+          "params": "Request $request"
+        },
+        {
+          "name": "logout",
+          "params": "Request $request"
+        }
+      ],
+      "namespace": "App\\Http\\Controllers"
+    },
+    {
+      "name": "Controller",
+      "methods": [],
+      "namespace": "App\\Http\\Controllers"
+    },
+    {
+      "name": "ReviewerPortalController",
+      "methods": [
+        {
+          "name": "overview",
+          "params": ""
+        },
+        {
+          "name": "index",
+          "params": "Request $request"
+        },
+        {
+          "name": "storeAlert",
+          "params": "Request $request"
+        },
+        {
+          "name": "closeAlert",
+          "params": "WelfareAlert $alert"
+        },
+        {
+          "name": "rules",
+          "params": ""
+        },
+        {
+          "name": "storeRule",
+          "params": "Request $request"
+        },
+        {
+          "name": "updateRule",
+          "params": "Request $request, DetectionRule $rule"
+        },
+        {
+          "name": "auditLogs",
+          "params": "Request $request"
+        }
+      ],
+      "namespace": "App\\Http\\Controllers"
+    }
+  ],
+  "services": [],
+  "relationships": [],
+  "directories": {
+    ".": {
+      "models": [
+        "AuditLog",
+        "DetectionRule",
+        "User",
+        "WelfareAlert"
+      ],
+      "controllers": [
+        "AuthController",
+        "Controller",
+        "ReviewerPortalController"
+      ]
+    }
+  }
+}

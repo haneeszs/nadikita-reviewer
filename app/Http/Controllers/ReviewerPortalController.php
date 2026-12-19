@@ -25,7 +25,7 @@ class ReviewerPortalController extends Controller
 
     return view('reviewer.overview', compact('stats', 'recentLogs'));
 }
-    // PAGE 1: Risk & Alert Monitor
+    // PAGE 1: Alert Monitor
     public function index(Request $request)
     {
         $riskFilter = $request->query('risk');
@@ -132,7 +132,7 @@ class ReviewerPortalController extends Controller
         'details' => "Created rule '{$rule->rule_name}' ({$rule->threshold_value} {$rule->threshold_unit}).",
     ]);
 
-    return back()->with('success', 'New rule added and recorded in audit log.');
+    return back()->with('success', 'New rule added and recorded in activity history.');
 }
 
     public function updateRule(Request $request, DetectionRule $rule)
@@ -159,7 +159,7 @@ class ReviewerPortalController extends Controller
         return back()->with('success', 'Rule threshold updated and logged.');
     }
 
-    // PAGE 3: Immutable Audit Log
+    // PAGE 3: Unchangeable Audit Log (activity history)
     public function auditLogs(Request $request)
     {
         $actionFilter = $request->query('action');

@@ -2,7 +2,7 @@
 
 @section('title', 'Alert Monitor')
 @section('header_title', 'Alert Monitor')
-@section('header_subtitle', 'Review alerts from rules, audio checks, and management anomaly records.')
+@section('header_subtitle', 'Create and view recent alerts, check rules,CNN audio and anomaly score.')
 
 @section('content')
     <!-- 1. KPI Summary Cards -->
@@ -55,7 +55,7 @@
                 <div class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-full bg-[#E2ECE1] text-nk-olive text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
                     <div>
-                        <p class="font-bold text-nk-olive">Rule Checks (Active)</p>
+                        <p class="font-bold text-nk-olive">Rule Trigger (Simulated · FYP 2) </p>
                         <p class="text-[11.5px] text-nk-olive/70 mt-0.5">Flags long crying times or repeated alerts for the same child.</p>
                     </div>
                 </div>
@@ -63,13 +63,13 @@
                     <span class="w-5 h-5 rounded-full bg-nk-soft-peach text-nk-olive text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
                     <div>
                         <p class="font-bold text-nk-olive">Audio Voice (CNN · FYP 2)</p>
-                        <p class="text-[11.5px] text-nk-olive/70 mt-0.5">Will automatically classify normal vs. distress crying from uploaded audio.</p>
+                        <p class="text-[11.5px] text-nk-olive/70 mt-0.5">Will automatically classify normal, hungry, or distress crying from uploaded audio.</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-full bg-nk-soft-peach text-nk-olive text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
                     <div>
-                        <p class="font-bold text-nk-olive">Management Data (Isolation Forest · FYP 2)</p>
+                        <p class="font-bold text-nk-olive">Anomaly Score (Isolation Forest · FYP 2)</p>
                         <p class="text-[11.5px] text-nk-olive/70 mt-0.5">Will automatically spot unusual staffing, room crowding, or attendance.</p>
                     </div>
                 </div>
@@ -99,7 +99,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div>
-                    <label class="block text-[13px] font-semibold text-nk-olive/85 mb-1.5">1. Rule Trigger</label>
+                    <label class="block text-[13px] font-semibold text-nk-olive/85 mb-1.5">1. Simulated Rule Trigger</label>
                     <select id="ruleSelect" name="detection_rule_id" onchange="calculateWelfareRisk()" required
                             class="w-full px-3.5 py-2.5 rounded-xl bg-nk-cream border border-nk-sage/50 text-xs text-nk-olive focus:outline-none focus:border-nk-olive">
                         @foreach($rules as $rule)
@@ -171,7 +171,7 @@
         </form>
     </section>
 
-    <!-- 3. Recent Alerts Table (Full Width Below) -->
+    <!-- 3. Recent Alerts Table -->
     <section class="bg-nk-white p-6 rounded-2xl border border-nk-sage/40 shadow-sm">
         <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
             <div>

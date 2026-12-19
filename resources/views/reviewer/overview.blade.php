@@ -5,7 +5,7 @@
 @section('header_subtitle', 'Child Welfare Monitoring & Review Summary')
 
 @section('content')
-    <!-- Quick Status Summary Strip -->
+    <!-- Quick Status Summary -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-nk-white p-5 rounded-2xl border-l-4 border-nk-coral shadow-sm">
             <p class="text-xs uppercase tracking-wider text-nk-olive/70 font-semibold">High Risk Alerts</p>
@@ -26,7 +26,7 @@
         </div>
 
         <div class="bg-nk-white p-5 rounded-2xl border border-[#EAE2D7] shadow-sm">
-            <p class="text-xs uppercase tracking-wider text-nk-olive/70 font-semibold">Audit Log Records</p>
+            <p class="text-xs uppercase tracking-wider text-nk-olive/70 font-semibold">Activities Records</p>
             <p class="text-3xl font-serif font-bold text-nk-olive mt-1">{{ $stats['audit_count'] }}</p>
             <p class="text-xs text-nk-olive/60 mt-1">Saved activity history</p>
         </div>
@@ -56,7 +56,7 @@
                         Alert Monitor
                     </h4>
                     <p class="text-sm text-nk-olive/70 leading-relaxed mt-2">
-                        Check welfare alerts, create new risk reports, and see results.
+                        Create and review alerts, test simulated rule triggers, CNN audio, and anomaly scores from center records.
                     </p> 
                 </div>
                 <div class="mt-6 pt-4 border-t border-[#EFE8DF] flex items-center justify-between text-xs font-semibold text-nk-olive">
@@ -65,7 +65,7 @@
                 </div>
             </a>
 
-            <!-- Module 2: Rule Configurations -->
+            <!-- Module 2: Detection Rule -->
             <a href="{{ route('reviewer.rules') }}"
                class="group bg-nk-white p-6 rounded-2xl border border-nk-sage/40 hover:border-nk-sage shadow-sm hover:shadow transition flex flex-col justify-between">
                 <div>
@@ -117,21 +117,21 @@
         <div class="lg:col-span-5 bg-nk-white p-6 rounded-2xl border border-[#E6DDD3] shadow-sm space-y-4">
             <div>
                 <h3 class="text-lg font-serif font-bold text-nk-olive">How Welfare Risk Is Checked</h3>
-                <p class="text-xs text-nk-olive/65 mt-0.5">These three will combined to score risk as Low, Moderate, or High.</p>
+                <p class="text-xs text-nk-olive/65 mt-0.5">These three signals are combined to score risk as Low, Moderate, or High.</p>
             </div>
 
             <div class="space-y-3 text-xs">
                 <div class="p-3.5 rounded-xl bg-nk-cream/70 border border-[#EAE2D7]">
-                    <p class="font-bold text-nk-olive">1. Rule Checks</p>
+                    <p class="font-bold text-nk-olive">1. Rule Trigger · simulated </p>
                     <p class="text-nk-olive/70 mt-1 leading-relaxed">Flags long crying times or repeated incidents for each Child ID.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-nk-cream/70 border border-[#EAE2D7]">
-                    <p class="font-bold text-nk-olive">2. Audio Voice Analysis</p>
-                    <p class="text-nk-olive/70 mt-1 leading-relaxed">Checks sound features to tell normal crying apart from distress crying.</p>
+                    <p class="font-bold text-nk-olive">2.CNN Audio Voice Analysis · Simulated </p>
+                    <p class="text-nk-olive/70 mt-1 leading-relaxed">Checks sound features to tell normal, hungry, and distress crying apart.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-nk-cream/70 border border-[#EAE2D7]">
-                    <p class="font-bold text-nk-olive">3. Management Data Checks</p>
-                    <p class="text-nk-olive/70 mt-1 leading-relaxed">Spots unusual patterns in staffing, room crowding, attendance, and center records from the Management Website.</p>
+                    <p class="font-bold text-nk-olive">3. Isolation Forest Anomaly Score · Simulated</p>
+                    <p class="text-nk-olive/70 mt-1 leading-relaxed">Spots unusual patterns in staffing, room crowding, attendance from center records.</p>
                 </div>
             </div>
         </div>
@@ -142,7 +142,7 @@
                 <div class="flex items-center justify-between mb-4">
                     <div>
                         <h3 class="text-lg font-serif font-bold text-nk-olive">Recent Activity</h3>
-                        <p class="text-xs text-nk-olive/65 mt-0.5">Latest actions saved in the Audit Log.</p>
+                        <p class="text-xs text-nk-olive/65 mt-0.5">Latest actions saved in the Activity History.</p>
                     </div>
                     <a href="{{ route('reviewer.audit') }}" class="text-xs font-semibold text-nk-coral hover:underline">
                         View All
